@@ -1,7 +1,12 @@
+using Biblioteca.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddSingleton<IGeneroService, GeneroService>();
+builder.Services.AddSingleton<ILivroService, LivroService>();
 
 var app = builder.Build();
 
