@@ -1,0 +1,42 @@
+@model LivroIndexViewModel
+@{ ViewData["Title"] = "Livros"; }
+
+<h2>Livros</h2>
+<partial name="_MensagemSucesso" />
+
+<form asp-action="Index" method="get" class="mb-3">
+    <input asp-for="Pesquisa" class="form-control d-inline-block w-auto" />
+    <button type="submit" class="btn btn-primary">Pesquisar</button>
+    <a asp-action="Index">Limpar</a>
+</form>
+
+<p><a asp-action="Create">Novo livro</a></p>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Título</th>
+        <th>Autor</th>
+        <th>Género</th>
+        <th>Preço</th>
+        <th>Opções</th>
+    </tr>
+    @foreach (var livro in Model.Livros)
+    {
+        <tr>
+            <td>@livro.Titulo</td>
+            <td>@livro.Autor</td>
+            <td>@livro.GeneroNome</td>
+            <td>@livro.Preco.ToString("0.00") €</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@livro.Id">Detalhes</a> |
+                <a asp-action="Edit" asp-route-id="@livro.Id">Editar</a> |
+                <a asp-action="Delete" asp-route-id="@livro.Id">Eliminar</a>
+            </td>
+        </tr>
+    }
+</table>
+
+@if (!Model.Livros.Any())
+{
+    <p>Nenhum livro encontrado.</p>
+}
