@@ -61,6 +61,45 @@ public class LivrosController : Controller
     }
 
 
+    // GET: /Livros/Edit/3
+    public IActionResult Edit(int id)
+    {
+        var livro = _livros.ObterPorId(id);
+        if (livro == null) return NotFound();
+
+        var vm = new LivroFormViewModel
+        {
+            Id = livro.Id,
+            Titulo = livro.Titulo,
+            Autor = livro.Autor,
+            AnoPublicacao = livro.AnoPublicacao,
+            Preco = livro.Preco,
+            Lido = livro.Lido,
+            GeneroId = livro.GeneroId,
+            Generos = ListaGeneros()
+        };
+        return View(vm);
+    }
+
+    // POST: /Livros/Edit/3
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Edit(int id, LivroFormViewModel vm)
+    {
+        if (id != vm.Id || _livros.ObterPorId(id) == null) return NotFound();
+
+        ValidarRegras(vm);
+
+        if (!ModelState.IsValid)
+        {
+            vm.Generos = ListaGeneros();
+            return View(vm);
+        }
+
+        _livros.Atualizar(ParaEntidade(vm));
+        TempData["Sucesso"] = "Livro atualizado com sucesso!";
+        return RedirectToAction(nameof(Index));
+    }
 
 
 
