@@ -1,0 +1,33 @@
+@model LivroFormViewModel
+
+<div class="mb-3">
+    <label asp-for="Titulo" class="form-label"></label>
+    <input asp-for="Titulo" class="form-control" />
+    <span asp-validation-for="Titulo" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Autor" class="form-label"></label>
+    <input asp-for="Autor" class="form-control" />
+    <span asp-validation-for="Autor" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="AnoPublicacao" class="form-label"></label>
+    <input asp-for="AnoPublicacao" class="form-control" />
+    <span asp-validation-for="AnoPublicacao" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Preco" class="form-label"></label>
+    <input asp-for="Preco" class="form-control" />
+    <span asp-validation-for="Preco" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="GeneroId" class="form-label"></label>
+    <select asp-for="GeneroId" asp-items="Model.Generos" class="form-select">
+        <option value="">-- Escolhe um género --</option>
+    </select>
+    <span asp-validation-for="GeneroId" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <input asp-for="Lido" />
+    <label asp-for="Lido"></label>
+</div>
