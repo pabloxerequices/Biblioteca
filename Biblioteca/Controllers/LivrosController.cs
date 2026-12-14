@@ -36,20 +36,51 @@ public class LivrosController : Controller
         return View(Mapear(livro));
     }
 
-   
+    // GET: /Livros/Create
+    public IActionResult Create()
+    {
+        return View(new LivroFormViewModel { Generos = ListaGeneros() });
+    }
 
-    
+    // POST: /Livros/Create
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Create(LivroFormViewModel vm)
+    {
+        ValidarRegras(vm);
 
-    
+        if (!ModelState.IsValid)
+        {
+            vm.Generos = ListaGeneros();   // senão o <select> aparece vazio
+            return View(vm);
+        }
 
-  
-    
+        _livros.Criar(ParaEntidade(vm));
+        TempData["Sucesso"] = "Livro criado com sucesso!";
+        return RedirectToAction(nameof(Index));   // Post/Redirect/Get
+    }
 
-    
+
+
+
+
+
+
+
+
 
     // ---------- métodos auxiliares ----------
 
-    
+    private void ValidarRegras(LivroFormViewModel vm)
+    {
+        // Regra de negócio: não pode haver dois livros com o mesmo título
+        if (!string.IsNullOrWhiteSpace(vm.Titulo) && _livros.ExisteTitulo(vm.Titulo, vm.Id))
+            ModelState.AddModelError(nameof(vm.Titulo), "Já existe um livro com este título.");
+
+        if (vm.GeneroId.HasValue && _generos.ObterPorId(vm.GeneroId.Value) == null)
+            ModelState.AddModelError(nameof(vm.GeneroId), "O género escolhido não existe.");
+    }
+
 
     private LivroDetalheViewModel Mapear(Livro l) =>
         LivroDetalheViewModel.De(l, _generos.ObterPorId(l.GeneroId)?.Nome ?? "");
@@ -57,5 +88,14 @@ public class LivrosController : Controller
     private List<SelectListItem> ListaGeneros() =>
         _generos.ObterTodos().Select(g => new SelectListItem(g.Nome, g.Id.ToString())).ToList();
 
-    
+    private static Livro ParaEntidade(LivroFormViewModel vm) => new()
+    {
+        Id = vm.Id,
+        Titulo = vm.Titulo,
+        Autor = vm.Autor,
+        AnoPublicacao = vm.AnoPublicacao,
+        Preco = vm.Preco,
+        Lido = vm.Lido,
+        GeneroId = vm.GeneroId!.Value
+    };
 }
