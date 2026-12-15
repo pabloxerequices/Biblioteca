@@ -101,12 +101,25 @@ public class LivrosController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    // GET: /Livros/Delete/3  (página de confirmação)
+    public IActionResult Delete(int id)
+    {
+        var livro = _livros.ObterPorId(id);
+        if (livro == null) return NotFound();
+        return View(Mapear(livro));
+    }
 
+    // POST: /Livros/Delete/3
+    [HttpPost, ActionName("Delete")]
+    [ValidateAntiForgeryToken]
+    public IActionResult DeleteConfirmed(int id)
+    {
+        if (_livros.ObterPorId(id) == null) return NotFound();
 
-
-
-
-
+        _livros.Eliminar(id);
+        TempData["Sucesso"] = "Livro eliminado com sucesso!";
+        return RedirectToAction(nameof(Index));
+    }
 
     // ---------- métodos auxiliares ----------
 

@@ -1,0 +1,11 @@
+@model LivroDetalheViewModel
+@{ ViewData["Title"] = "Eliminar livro"; }
+
+<h2>Eliminar livro</h2>
+
+<p>Tens a certeza que queres eliminar o livro "@Model.Titulo" de @Model.Autor?</p>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index">Cancelar</a>
+</form>
