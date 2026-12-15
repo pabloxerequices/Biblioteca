@@ -1,0 +1,27 @@
+@model List<Genero>
+@{ ViewData["Title"] = "Géneros"; }
+
+<h2>Géneros</h2>
+<partial name="_MensagemSucesso" />
+
+<p><a asp-action="Create">Novo género</a></p>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Nome</th>
+        <th>Descrição</th>
+        <th>Data de criação</th>
+        <th>Ativo</th>
+        <th>Opções</th>
+    </tr>
+    @foreach (var genero in Model)
+    {
+        <tr>
+            <td>@genero.Nome</td>
+            <td>@genero.Descricao</td>
+            <td>@genero.DataCriacao.ToString("dd/MM/yyyy")</td>
+            <td>@(genero.Ativo ? "Sim" : "Não")</td>
+            <td><a asp-action="Details" asp-route-id="@genero.Id">Ver livros</a></td>
+        </tr>
+    }
+</table>
