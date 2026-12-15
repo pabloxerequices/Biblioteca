@@ -1,0 +1,25 @@
+@model GeneroDetalhesViewModel
+@{
+    ViewData["Title"] = Model.Genero.Nome;
+}
+
+<h2>@Model.Genero.Nome</h2>
+<p>@Model.Genero.Descricao</p>
+
+<h4>Livros deste género</h4>
+
+@if (Model.Livros.Any())
+{
+    <ul>
+        @foreach (var livro in Model.Livros)
+        {
+            <li><a asp-controller="Livros" asp-action="Details" asp-route-id="@livro.Id">@livro.Titulo</a> (@livro.Autor)</li>
+        }
+    </ul>
+}
+else
+{
+    <p>Ainda não há livros neste género.</p>
+}
+
+<a asp-action="Index">Voltar</a>
