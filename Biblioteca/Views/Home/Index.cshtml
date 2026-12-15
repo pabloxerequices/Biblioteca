@@ -1,8 +1,10 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model HomeViewModel
+@{
+    ViewData["Title"] = "Início";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<h1>Biblioteca</h1>
+<p>Aplicação para gerir os livros e os géneros da biblioteca.</p>
+
+<p>Número de livros: @Model.TotalLivros (<a asp-controller="Livros" asp-action="Index">ver livros</a>)</p>
+<p>Número de géneros: @Model.TotalGeneros (<a asp-controller="Generos" asp-action="Index">ver géneros</a>)</p>
