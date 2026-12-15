@@ -33,6 +33,6 @@ public class LivroFormViewModel
     [Display(Name = "Género")]
     public int? GeneroId { get; set; }
 
-    [ValidateNever]   // a lista não vem do formulário; sem isto o ModelState dava erro
+    [ValidateNever]   //a lista nao vem do formulario sem isto o ModelState dava erro
     public List<SelectListItem> Generos { get; set; } = new();
 }

@@ -8,7 +8,7 @@ public class LivroService : ILivroService
 
     public LivroService()
     {
-        // Dados iniciais (seed): os GeneroId existem no GeneroService
+        //dados iniciais seed: os GeneroId existem no GeneroService
         _livros = new()
         {
             new() { Id = 1, Titulo = "Os Maias", Autor = "Eça de Queirós", AnoPublicacao = 1888, Preco = 14.90m, Lido = true, GeneroId = 1 },
